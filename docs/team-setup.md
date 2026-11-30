@@ -128,7 +128,8 @@ the [AG News implementation guide](task3-guide.md) before starting.
 
 First read the [collection guide](data-collection.md), including the class
 definitions and ten-photo shooting checklist. The configured classes are `mug`,
-`glass_bottle`, `plastic_bottle`, `aluminium_can`, and `drink_carton`.
+`glass_bottle`, `plastic_bottle`, `metal_can`, and `drink_carton`.
+Use `metal_can` for intact aluminium or steel beverage cans. Food tins are excluded.
 Coordinate group IDs in the [shared object register](../data/task2/object-groups.md).
 Member identifiers are `M1`, `M2`, and `M3`; use your assigned identifier below.
 
@@ -150,6 +151,12 @@ Use lowercase identifiers starting with a letter, followed by letters, digits
 or underscores, up to 40 characters. Windows-reserved names such as `con` and
 `nul` are rejected. Camera filenames may retain their original names. Export
 HEIC/HEIF or Live Photo stills to JPEG or PNG before importing.
+
+For new can photos, use the `metal_can` source folder. Existing
+`aluminium_can` source folders and registered group IDs still work. If an open
+photo branch already has prepared JPEGs and manifest rows under the old label,
+follow the [can batch update steps](data-collection.md#updating-an-unmerged-can-batch)
+on that branch.
 
 For M2's first batch:
 

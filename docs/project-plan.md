@@ -41,8 +41,9 @@ experimental design determine the workflow.
 
 ## Task 2 — team-collected photographs (35%)
 
-The agreed classes are `mug`, `glass_bottle`, `plastic_bottle`, `aluminium_can`, and
-`drink_carton`. Follow the [collection guide](data-collection.md) for their label
+The agreed classes are `mug`, `glass_bottle`, `plastic_bottle`, `metal_can`, and
+`drink_carton`. Class 3 includes intact aluminium and steel beverage cans.
+Follow the [collection guide](data-collection.md) for their label
 definitions, the pilot and the two-session shooting checklist. Target about 600
 original photographs, approximately 40 per class per member. Coordinate object
 designs in the shared register, cross-review labels, and split by object group.

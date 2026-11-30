@@ -16,7 +16,7 @@ These are the labelling rules for this dataset.
 | 0 | `mug` | A ceramic or stoneware drinking mug with a handle. | Straight or rounded sides; small or large; different colours, patterns and handle shapes. |
 | 1 | `glass_bottle` | A glass bottle made to hold a drink, with a recognisable bottle neck and mouth. | Glass-bottled soy milk, milk, soda, juice or water; different shapes, colours and sizes. |
 | 2 | `plastic_bottle` | A plastic bottle made to hold a drink, with a recognisable bottle neck and mouth. | PET bottled water, soft drinks, tea or juice; reusable plastic water or sports bottles. |
-| 3 | `aluminium_can` | An intact aluminium beverage can with its normal body and rim visible. | Regular and slim cans, different sizes and printed designs. |
+| 3 | `metal_can` | An intact aluminium or steel beverage can with its body and rim visible. | Slim aluminium soda cans, short steel coffee cans, different sizes and printed designs. |
 | 4 | `drink_carton` | A paperboard beverage carton, including its usual plastic/foil layers, with flat panels and visible edges. | Milk, soy drink, juice or tea cartons; different sizes, box shapes or gable tops. |
 
 ### Which bottles count?
@@ -68,7 +68,7 @@ Use this allocation as the starting target:
 | Mug | 40 | 4 different designs | 10 | 120 |
 | Glass drink bottle | 40 | 4 different designs | 10 | 120 |
 | Plastic bottle | 40 | 4 different designs | 10 | 120 |
-| Aluminium can | 40 | 4 different designs | 10 | 120 |
+| Metal beverage can | 40 | 4 different designs | 10 | 120 |
 | Drink carton | 40 | 4 different designs | 10 | 120 |
 | **Total** | **200** | **20 objects** | | **600** |
 
@@ -80,7 +80,6 @@ Record real objects in the shared
 [`object-groups.md`](../data/task2/object-groups.md) register. Add a short visual
 description and the members who can access them. Share a reference photo in the
 group chat when a written description leaves doubt about whether two items match.
-The register starts empty; fill it with the objects we actually find.
 
 For a new design, use an ID such as `m1_mug_01`, `m2_glass_bottle_02` or
 `m3_drink_carton_01`. The prefix identifies who first registered it. Reuse the
@@ -191,8 +190,8 @@ C:\Users\Alice\Pictures\COMP4930-photos\
     m2_plastic_bottle_01\
       session_01\
         IMG_1201.jpg
-  aluminium_can\
-    m2_aluminium_can_01\
+  metal_can\
+    m2_metal_can_01\
       session_01\
         IMG_1301.jpg
   drink_carton\
@@ -204,6 +203,11 @@ C:\Users\Alice\Pictures\COMP4930-photos\
 The nesting is **class / object group / session / photograph**. Use the registered
 group IDs, including another member's prefix when sharing a design. Session names
 are local to the photographer: M1 and M2 can both have a `session_01`.
+
+Use `metal_can` for new can photos. An existing `aluminium_can` source folder can
+stay in place. The importer records its photos as `metal_can` and keeps registered
+group IDs such as `m1_aluminium_can_01`. Use that same ID in later sessions and
+when another member photographs the same design.
 
 Keep camera filenames. Folder IDs use lowercase letters, digits and underscores,
 start with a letter, and have at most 40 characters. Group descriptions, capture
@@ -285,6 +289,20 @@ On your contribution branch:
 
 For a rejected photo with no replacement, retain its exclusion record outside
 the import folder. Coordinate shared-group changes across members.
+
+### Updating an unmerged can batch
+
+Once the class rename is on `main`, bring it into your existing photo branch.
+For prepared photos labelled `aluminium_can`:
+
+1. Move the affected JPEGs from `data/task2/images/<member>/aluminium_can/` to
+   `data/task2/images/<member>/metal_can/`, keeping their filenames and contents.
+2. In your manifest, set those rows' `class_name` to `metal_can` and update only
+   the class directory in `relative_path`. Keep each group ID, both checksums
+   and all annotations. Update the class in the matching object-register rows.
+3. Rerun preparation with a source folder containing only the selected originals
+   for that batch. Check the can count and paths, then commit and push the changes
+   to the same photo branch for review.
 
 ## 9. The later training/validation split
 

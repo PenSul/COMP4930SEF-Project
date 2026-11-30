@@ -82,6 +82,24 @@ class PhotoImportTests(unittest.TestCase):
             self.assertEqual(image.size, (30, 15))
             self.assertEqual(image.mode, "RGB")
 
+    def test_legacy_can_folder_and_renamed_folder_share_one_record(self) -> None:
+        (self.data / "classes.json").write_text(
+            '["mug", "metal_can"]', encoding="utf-8"
+        )
+        group = "m1_aluminium_can_01"
+        self.photo(f"aluminium_can/{group}/session_01/IMG_001.png")
+        self.assertEqual(self.import_photos(), 1)
+        (row,) = self.rows()
+        self.assertEqual(row["class_name"], "metal_can")
+        self.assertEqual(row["object_group_id"], group)
+        output = self.project / row["relative_path"]
+        self.assertEqual(output.parent, self.data / "images" / "M2" / "metal_can")
+        self.assertTrue(output.is_file())
+
+        (self.source / "aluminium_can").rename(self.source / "metal_can")
+        self.assertEqual(self.import_photos(), 0)
+        self.assertEqual(self.rows(), [row])
+
     def test_repeat_import_keeps_bytes_and_manual_review_fields(self) -> None:
         self.photo()
         self.import_photos()

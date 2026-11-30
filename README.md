@@ -40,7 +40,8 @@ use member branches and pull requests for contributions.
 Task 2's standardised JPEGs belong in `data/task2/images/M1/`, `M2/`, or `M3/`.
 Each member has a CSV in `data/task2/manifests/`. The importer creates these
 folders. The agreed classes are `mug`, `glass_bottle`, `plastic_bottle`,
-`aluminium_can`, and `drink_carton`, configured in `data/task2/classes.json`.
+`metal_can`, and `drink_carton`, configured in `data/task2/classes.json`.
+Class 3 covers intact aluminium and steel beverage cans. Food tins are excluded.
 Aim for 200 usable photos per member, covering every class. Follow the
 [shooting checklist](docs/data-collection.md#6-ten-useful-photographs-of-each-object)
 and coordinate objects in the [shared register](data/task2/object-groups.md).
