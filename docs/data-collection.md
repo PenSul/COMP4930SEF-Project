@@ -204,10 +204,11 @@ The nesting is **class / object group / session / photograph**. Use the register
 group IDs, including another member's prefix when sharing a design. Session names
 are local to the photographer: M1 and M2 can both have a `session_01`.
 
-Use `metal_can` for new can photos. An existing `aluminium_can` source folder can
-stay in place. The importer records its photos as `metal_can` and keeps registered
-group IDs such as `m1_aluminium_can_01`. Use that same ID in later sessions and
-when another member photographs the same design.
+Before importing can photos, name the top-level class folder `metal_can`.
+If a group folder uses the old class name, replace that part of its ID with
+`metal_can`, keeping the original member prefix and design number. For example,
+M1's first can design belongs in `metal_can/m1_metal_can_01/`. Use the same
+group ID in the shared register and in every member's photos of that design.
 
 Keep camera filenames. Folder IDs use lowercase letters, digits and underscores,
 start with a letter, and have at most 40 characters. Group descriptions, capture
@@ -292,17 +293,21 @@ the import folder. Coordinate shared-group changes across members.
 
 ### Updating an unmerged can batch
 
-Once the class rename is on `main`, bring it into your existing photo branch.
-For prepared photos labelled `aluminium_can`:
+Once the rename is on `main`, bring it into your existing photo branch. If that
+branch has can photos prepared under the old class name, update them together.
 
-1. Move the affected JPEGs from `data/task2/images/<member>/aluminium_can/` to
-   `data/task2/images/<member>/metal_can/`, keeping their filenames and contents.
-2. In your manifest, set those rows' `class_name` to `metal_can` and update only
-   the class directory in `relative_path`. Keep each group ID, both checksums
-   and all annotations. Update the class in the matching object-register rows.
-3. Rerun preparation with a source folder containing only the selected originals
-   for that batch. Check the can count and paths, then commit and push the changes
-   to the same photo branch for review.
+1. Rename the source class and group folders as described in section 7. In the
+   shared register, set the matching rows' `class_name` to `metal_can` and use
+   the renamed `object_group_id` for each design.
+2. Move each prepared JPEG under `data/task2/images/<member>/metal_can/` and
+   rename its group prefix to match the source group. Keep the session and hash
+   suffix in the filename and preserve the JPEG bytes.
+3. In your manifest, update `class_name`, `object_group_id` and `relative_path`
+   to match the new class, group and full JPEG path. Preserve both checksums,
+   capture annotations and any recorded reviewer.
+4. Rerun preparation with only that batch's selected originals. A rename-only
+   update should add zero photos. Check the count and paths, then commit and
+   push the changes to the same photo branch for review.
 
 ## 9. The later training/validation split
 

@@ -152,11 +152,11 @@ or underscores, up to 40 characters. Windows-reserved names such as `con` and
 `nul` are rejected. Camera filenames may retain their original names. Export
 HEIC/HEIF or Live Photo stills to JPEG or PNG before importing.
 
-For new can photos, use the `metal_can` source folder. Existing
-`aluminium_can` source folders and registered group IDs still work. If an open
-photo branch already has prepared JPEGs and manifest rows under the old label,
-follow the [can batch update steps](data-collection.md#updating-an-unmerged-can-batch)
-on that branch.
+Before importing cans, use `metal_can` for the class folder and replace the old
+class name in any group IDs. For example, use `metal_can/m1_metal_can_01/` for
+M1's first can design across all photographers. If an open photo branch already
+has prepared can photos under the old name, update its JPEGs, manifest and
+register using the [can batch update steps](data-collection.md#updating-an-unmerged-can-batch).
 
 For M2's first batch:
 

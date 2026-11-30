@@ -32,10 +32,10 @@ individual images. The table lists confirmed access to each design.
 | `m1_plastic_bottle_03` | `plastic_bottle` | Clear waisted 600 mL Craft Boss orange tea bottle with a blue cap and orange-and-blue label. | M1 |
 | `m1_plastic_bottle_04` | `plastic_bottle` | Small white Yakult LT bottle with a pinched waist, exposed mouth and green wrapper. | M1 |
 | `m2_plastic_bottle_01` | `plastic_bottle` | Rectangular 450 mL fresh milk bottle with a white cap, green 悦鲜活 lettering and black-and-gold A2 label. | M1 |
-| `m1_aluminium_can_01` | `metal_can` | Short gold and brown NESCAFÉ Regular coffee can with a ribbed shoulder. | M1 |
-| `m1_aluminium_can_02` | `metal_can` | Yellow 310 mL Master Kong iced black tea can with silver lines and blue lettering. | M1 |
-| `m1_aluminium_can_03` | `metal_can` | Tall slim 330 mL Schweppes orangeade can with orange and black panels and a yellow band. | M1 |
-| `m1_aluminium_can_04` | `metal_can` | Green and silver 330 mL Tiandi No. 1 apple vinegar drink can with a green apple graphic. | M1 |
+| `m1_metal_can_01` | `metal_can` | Short gold and brown NESCAFÉ Regular coffee can with a ribbed shoulder. | M1 |
+| `m1_metal_can_02` | `metal_can` | Yellow 310 mL Master Kong iced black tea can with silver lines and blue lettering. | M1 |
+| `m1_metal_can_03` | `metal_can` | Tall slim 330 mL Schweppes orangeade can with orange and black panels and a yellow band. | M1 |
+| `m1_metal_can_04` | `metal_can` | Green and silver 330 mL Tiandi No. 1 apple vinegar drink can with a green apple graphic. | M1 |
 | `m1_drink_carton_01` | `drink_carton` | Pink and cream Vita FreshTea peach black tea carton with a folded top and green cap. | M1 |
 | `m1_drink_carton_02` | `drink_carton` | Tall white and gold 946 mL Kowloon Dairy fresh soya milk carton with a white cap. | M1 |
 | `m1_drink_carton_03` | `drink_carton` | Tall blue and white 200 mL Hokkaido 3.6 milk carton with a green map design. | M1 |

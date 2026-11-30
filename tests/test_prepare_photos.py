@@ -82,21 +82,23 @@ class PhotoImportTests(unittest.TestCase):
             self.assertEqual(image.size, (30, 15))
             self.assertEqual(image.mode, "RGB")
 
-    def test_legacy_can_folder_and_renamed_folder_share_one_record(self) -> None:
+    def test_metal_can_output_path_and_record_survive_reimport(self) -> None:
         (self.data / "classes.json").write_text(
             '["mug", "metal_can"]', encoding="utf-8"
         )
-        group = "m1_aluminium_can_01"
-        self.photo(f"aluminium_can/{group}/session_01/IMG_001.png")
+        group = "m1_metal_can_01"
+        original = self.photo(f"metal_can/{group}/session_01/IMG_001.png")
         self.assertEqual(self.import_photos(), 1)
         (row,) = self.rows()
         self.assertEqual(row["class_name"], "metal_can")
         self.assertEqual(row["object_group_id"], group)
-        output = self.project / row["relative_path"]
-        self.assertEqual(output.parent, self.data / "images" / "M2" / "metal_can")
-        self.assertTrue(output.is_file())
+        digest = hashlib.sha256(original.read_bytes()).hexdigest()[:16]
+        self.assertEqual(
+            row["relative_path"],
+            f"data/task2/images/M2/metal_can/{group}_session_01_{digest}.jpg",
+        )
+        self.assertTrue((self.project / row["relative_path"]).is_file())
 
-        (self.source / "aluminium_can").rename(self.source / "metal_can")
         self.assertEqual(self.import_photos(), 0)
         self.assertEqual(self.rows(), [row])
 

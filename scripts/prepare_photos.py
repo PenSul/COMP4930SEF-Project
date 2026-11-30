@@ -196,10 +196,7 @@ def prepare_photos(source_dir: Path, member: str, project_dir: Path) -> int:
         for identifier in (class_name, group, session):
             validate_identifier(identifier)
         if class_name not in classes:
-            if class_name == "aluminium_can" and "metal_can" in classes:
-                class_name = "metal_can"
-            else:
-                raise ValueError(f"Unknown class {class_name!r}; check classes.json.")
+            raise ValueError(f"Unknown class {class_name!r}; check classes.json.")
         if source.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
             raise ValueError(f"Export photos as JPEG or PNG before importing: {source}")
         if groups.setdefault(group, class_name) != class_name:
