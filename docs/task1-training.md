@@ -1,6 +1,6 @@
 # Run the Task 1 comparison on the Legion
 
-Run the notebook in **WSL2 Ubuntu** using the Linux clone and its own Python environment. For a new machine, install the NVIDIA driver in Windows and follow the [project's WSL2 setup](team-setup.md#legion-wsl2-gpu-setup). In Windows PowerShell, `wsl -l -v` should show version 2 for Ubuntu. [Microsoft WSL installation](https://learn.microsoft.com/en-us/windows/wsl/install) · [NVIDIA CUDA on WSL](https://docs.nvidia.com/cuda/wsl-user-guide/index.html)
+Run the notebook in **WSL2 Ubuntu** using the Linux clone and its own Python environment. For a new machine, install the NVIDIA driver in Windows (NVIDIA, n.d.) and follow the [project's WSL2 setup](team-setup.md#legion-wsl2-gpu-setup). In Windows PowerShell, `wsl -l -v` should show version 2 for Ubuntu (Microsoft, 2025).
 
 ## Verify the GPU
 
@@ -18,7 +18,7 @@ mise exec -- python -m pip check
 nvidia-smi
 ```
 
-Check that TensorFlow can actually execute a matrix multiplication on the GPU. The output should identify `GPU:0` and the value `32.0`. Run this check from the same Ubuntu terminal you will use to launch JupyterLab. [TensorFlow GPU guide](https://www.tensorflow.org/guide/gpu)
+Check that TensorFlow can actually execute a matrix multiplication on the GPU. The output should identify `GPU:0` and the value `32.0`. Device placement shows which processor ran the operation (TensorFlow, 2026b). Run this check from the same Ubuntu terminal you will use to launch JupyterLab.
 
 ```bash
 mise exec -- python - <<'PY'
@@ -38,7 +38,7 @@ PY
 
 On the Legion, adding the pip-installed NVIDIA library directories to the current terminal fixed `Cannot dlopen some GPU libraries`. Use the [verified WSL2 library-path commands](task2-training.md#set-up-this-terminal) and rerun the GPU probe above.
 
-If TensorFlow cannot find the GPU, compare `nvidia-smi` in Windows and Ubuntu to locate the problem. If both show the GPU, check that `mise exec -- python -m pip show tensorflow` points inside this clone's `.venv` and follow the WSL2 verification instructions in the [TensorFlow pip installation guide](https://www.tensorflow.org/install/pip).
+If TensorFlow cannot find the GPU, compare `nvidia-smi` in Windows and Ubuntu to locate the problem. If both show the GPU, check that `mise exec -- python -m pip show tensorflow` points inside this clone's `.venv` and follow the WSL2 verification instructions in the pip installation guide (TensorFlow, 2026a).
 
 ## Run the notebook
 
@@ -62,3 +62,13 @@ TASK1_BATCH_SIZE=16 TASK1_MODE=final mise run lab
 ```
 
 Run one Task 1 kernel at a time against this checkout. Keep the completed notebook outputs for the report. Back up `artifacts/task1/` with its directory structure. After final evaluation, `artifacts/task1/final/selection.json` identifies the winning `.keras` checkpoint, its SHA-256, the input format, the label order and the `representation` layer for Task 2. The checkpoints and download caches stay local. Share the saved notebook through the [team PR workflow](development-workflow.md).
+
+## References
+
+Microsoft. (2025, August 6). *How to install Linux on Windows with WSL*. Microsoft Learn. <https://learn.microsoft.com/en-us/windows/wsl/install>
+
+NVIDIA. (n.d.). *CUDA on WSL user guide*. Retrieved December 2, 2026, from <https://docs.nvidia.com/cuda/wsl-user-guide/index.html>
+
+TensorFlow. (2026a, March 12). *Install TensorFlow with pip*. <https://www.tensorflow.org/install/pip>
+
+TensorFlow. (2026b, November 5). *Use a GPU*. <https://www.tensorflow.org/guide/gpu>

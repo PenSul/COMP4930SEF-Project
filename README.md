@@ -1,8 +1,6 @@
 ## Get started
 
-Install [Git](https://git-scm.com/install/),
-[mise](https://mise.jdx.dev/installing-mise.html), and
-[GitHub CLI](https://cli.github.com/). Then run:
+Install Git, mise and GitHub CLI using their installation guides (Git, n.d.; GitHub, n.d.; mise, n.d.). Then run:
 
 ```sh
 git clone https://github.com/PenSul/COMP4930SEF-Project.git Project
@@ -50,3 +48,11 @@ Keep originals outside the repository. Downloaded datasets, caches, model
 checkpoints under `artifacts/`, and the two supplied reference PDFs are ignored.
 Keep report outputs and small experiment summaries in Git. TensorFlow/Keras and
 Matplotlib caches are local to `.cache/`.
+
+## References
+
+Git. (n.d.). *Install*. Retrieved December 2, 2026, from <https://git-scm.com/install/>
+
+GitHub. (n.d.). *Take GitHub to the command line*. GitHub CLI. Retrieved December 2, 2026, from <https://cli.github.com/>
+
+mise. (n.d.). *Installing mise*. Retrieved December 2, 2026, from <https://mise.jdx.dev/installing-mise.html>

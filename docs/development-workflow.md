@@ -113,8 +113,7 @@ Complete the browser form using the PR template and select **PenSul** in its
 sources informed it, and what you actually checked. For unfinished work, choose
 **Create draft pull request** from the browser's create-button dropdown and list
 what remains. Request PenSul's review when the draft is ready for review.
-The command opens this form; [gh pr create](https://cli.github.com/manual/gh_pr_create)
-documents the browser workflow.
+The `--web` option opens the pull request form in the browser (GitHub, n.d.).
 
 Share the PR link with PenSul. PenSul can bring that link into this project chat
 for code inspection, methodology research and discussion before approving it.
@@ -168,3 +167,7 @@ git branch -d task3/m3-data
 If deletion is refused, keep the branch and ask PenSul to check it; a squash merge
 or an extra local commit can cause this. Start the next task on a new branch from
 the updated `main`.
+
+## References
+
+GitHub. (n.d.). *gh pr create*. GitHub CLI. Retrieved December 2, 2026, from <https://cli.github.com/manual/gh_pr_create>

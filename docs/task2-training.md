@@ -21,9 +21,9 @@ merged, use `git switch main` and `git pull --ff-only` instead. If you already
 have local notebook edits, save them on their current branch first.
 
 Expect 600 photos and the RTX 4070 Laptop GPU. On this Legion, WSL could see the
-card while TensorFlow reported `Cannot dlopen some GPU libraries`. The NVIDIA
-libraries installed by pip were available inside the project's Python
-environment. Adding those directories to Ubuntu's search path before starting
+card while TensorFlow reported `Cannot dlopen some GPU libraries`. TensorFlow
+(2026) shows where pip installs the NVIDIA libraries in a Python environment.
+On the Legion, adding those directories to Ubuntu's search path before starting
 Python fixed the GPU check. Run this block in each new training terminal.
 
 ```bash
@@ -46,7 +46,6 @@ The runner starts its Python kernel from this terminal and inherits the path.
 Both smoke and train execute a matrix multiplication on the GPU and print the
 device name. The terminal shows fit and prediction logs when each cell finishes. For a separate device check use the
 [Task 1 GPU probe](task1-training.md#verify-the-gpu).
-[TensorFlow's WSL2 installation guide](https://www.tensorflow.org/install/pip)
 
 ## Run only Task 2
 
@@ -79,3 +78,7 @@ folder locally with the Task 1 handoff. A completed run with matching inputs
 and training code can be reopened. A stopped fit can be restarted with the
 same command. Keep the executed notebook in Git and the model backups on the
 Legion. To share the notebook, use the [team PR workflow](development-workflow.md).
+
+## References
+
+TensorFlow. (2026, March 12). *Install TensorFlow with pip*. <https://www.tensorflow.org/install/pip>

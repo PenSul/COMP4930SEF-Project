@@ -4,7 +4,9 @@ We collected **600 photos of 60 container designs**. Each of the five classes
 has 12 designs, with five views per session across two sessions. M1 took 250
 photos, M2 took 180 and M3 took 170. Everyone photographed all five classes.
 The [manifests](../data/task2/manifests) record the photographer for each image.
-The per-member targets below describe our original collection plan.
+The per-member targets below describe our original collection plan. Recording who
+took the photos and how we labelled them documents the collection process
+(Gebru et al., 2021).
 
 ## 1. The five agreed classes
 
@@ -61,7 +63,7 @@ with a different handle give us useful variety within `mug`.
 All views of one physical object, and matching designs photographed by different
 members, stay together later.
 This lets validation measure performance on containers whose designs were held
-out of training. See the [grouped evaluation guidance](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data).
+out of training (scikit-learn developers, n.d.).
 
 ## 3. Plan the objects before taking hundreds of photos
 
@@ -167,7 +169,7 @@ glass drink bottles, plastic bottles, cans and cartons on the same desk in
 window light. Repeat all five on the second surface under room light. Distribute optional handheld
 shots across classes too. This reduces opportunities for the model to associate
 a class with one background, hand, light condition or photographer. Background
-shortcuts are a known source of poor generalisation ([Geirhos et al.](https://arxiv.org/abs/2004.07780)).
+shortcuts are a known source of poor generalisation (Geirhos et al., 2020).
 
 Keep ordinary packaging and printed labels intact, and include different sides
 of the object. Create additional training variations through augmentation later;
@@ -241,6 +243,9 @@ It preserves originals, corrects orientation, and creates RGB JPEGs with the
 longest edge at most 1,024 pixels and quality 90. Outputs go to
 `data/task2/images/M2/<class_name>/` and `data/task2/manifests/M2.csv`.
 Leave the prepared JPEGs unedited so their recorded checksums remain valid.
+
+The capture notes let us compare model errors across shooting conditions
+(Huyen, 2022, Chapters 4–6).
 
 Before the first commit, fill the capture annotations in the CSV, keeping its
 header and saving as UTF-8. Record `reviewer` after the other member confirms
@@ -336,11 +341,10 @@ correctness, and analyse additional errors separately.
 
 ## References
 
-- Chip Huyen, *Designing Machine Learning Systems* (2022), chapters 4–6:
-  labelling, data provenance and evaluation by data subset.
-- Gebru et al., [Datasheets for Datasets](https://arxiv.org/abs/1803.09010):
-  documenting dataset composition and collection procedures.
-- Geirhos et al., [Shortcut Learning in Deep Neural Networks](https://arxiv.org/abs/2004.07780):
-  why convenient visual cues can undermine generalisation.
-- scikit-learn, [Cross-validation iterators for grouped data](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data):
-  keeping related observations together during evaluation.
+Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé, H., III, & Crawford, K. (2021). Datasheets for datasets. *Communications of the ACM, 64*(12), 86–92. <https://doi.org/10.1145/3458723>
+
+Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R., Brendel, W., Bethge, M., & Wichmann, F. A. (2020). Shortcut learning in deep neural networks. *Nature Machine Intelligence, 2*(11), 665–673. <https://doi.org/10.1038/s42256-020-00257-z>
+
+Huyen, C. (2022). *Designing machine learning systems: An iterative process for production-ready applications*. O’Reilly Media. <https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/>
+
+scikit-learn developers. (n.d.). *Cross-validation: Evaluating estimator performance*. <https://scikit-learn.org/1.9/modules/cross_validation.html#cross-validation-iterators-for-grouped-data>

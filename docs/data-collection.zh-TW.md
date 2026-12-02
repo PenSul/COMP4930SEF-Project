@@ -1,6 +1,6 @@
 # 任務 2：收集我們的容器資料集
 
-我們收集了 **60 款容器，共 600 張相片**。五個類別各有 12 款設計，每款分兩次拍攝，每次五張。M1 拍了 250 張，M2 拍了 180 張，M3 拍了 170 張，三人都拍齊五類。[相片清單](../data/task2/manifests)記錄每張相片的拍攝者。下文的個人目標是最初規劃的分工。
+我們收集了 **60 款容器，共 600 張相片**。五個類別各有 12 款設計，每款分兩次拍攝，每次五張。M1 拍了 250 張，M2 拍了 180 張，M3 拍了 170 張，三人都拍齊五類。[相片清單](../data/task2/manifests)記錄每張相片的拍攝者。下文的個人目標是最初規劃的分工。記錄相片的拍攝者及標記方式，有助讀者了解資料的收集過程（Gebru et al., 2021）。
 
 ## 1. 約定的五個類別
 
@@ -37,7 +37,7 @@
 - 改變拍攝角度、背景、攝影者、瓶蓋位置或裝填程度，仍沿用原物品的群組 ID。
 - 同一品牌可以有多種設計。請比較實際形狀、尺寸和包裝；完全相同或近似的版本使用同一個群組。如果兩件物品拍成照片後幾乎無法區分，請重複使用同一個群組 ID。僅容量不同，在影像縮小後可能看不出來。
 
-同一件實體物品的所有視角，以及不同成員拍攝的相同設計，之後都必須放在同一組。這樣驗證時才能衡量模型對訓練資料中未出現過的容器設計的表現。請參閱[分組評估指南](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data)。
+同一件實體物品的所有視角，以及不同成員拍攝的相同設計，之後都必須放在同一組。這樣驗證時才能衡量模型對訓練資料中未出現過的容器設計的表現（scikit-learn developers, n.d.）。
 
 ## 3. 拍數百張照片前先規劃物品
 
@@ -98,7 +98,7 @@
 
 每次拍攝之間移動相機，或旋轉／重新擺放物品。請從該時段中選取不同視角。連拍十張幾乎相同的影像，無法增加多少涵蓋範圍。必要時請補拍，以取得十張可用照片。
 
-**每種布置都要涵蓋全部五個類別。**例如，在同一張書桌和窗邊光下，拍攝一些馬克杯、玻璃飲料瓶、塑膠瓶、罐子和紙盒。再於第二種表面和室內燈光下，重複拍攝全部五類。選擇性手持拍攝也請分配到各類別。這樣能降低模型將某個類別與特定背景、手、光線條件或攝影者連結的機會。背景捷徑是造成泛化能力不佳的已知原因（[Geirhos 等人](https://arxiv.org/abs/2004.07780)）。
+**每種布置都要涵蓋全部五個類別。**例如，在同一張書桌和窗邊光下，拍攝一些馬克杯、玻璃飲料瓶、塑膠瓶、罐子和紙盒。再於第二種表面和室內燈光下，重複拍攝全部五類。選擇性手持拍攝也請分配到各類別。這樣能降低模型將某個類別與特定背景、手、光線條件或攝影者連結的機會。背景捷徑是造成泛化能力不佳的已知原因（Geirhos et al., 2020）。
 
 請保留一般包裝和印刷標籤，並拍攝物品的不同側面。之後可透過資料增強建立額外訓練變化；我們所計算的收集影像數只包括不同的相機照片。
 
@@ -151,6 +151,8 @@ mise exec -- python scripts/prepare_photos.py --member M2 --source "$HOME\Pictur
 
 此指令會保留原始檔、校正方向，並建立 RGB JPEG；最長邊不超過 1,024 像素，品質設為 90。輸出會放在 `data/task2/images/M2/<class_name>/` 和 `data/task2/manifests/M2.csv`。請勿編輯準備好的 JPEG，以確保記錄的校驗碼仍然有效。
 
+拍攝記錄讓我們能按拍攝條件比較模型的錯誤（Huyen, 2022, Chapters 4–6）。
+
 第一次提交前，請填寫 CSV 中的拍攝註記，保留標頭並以 UTF-8 儲存。待另一位成員確認審核後，再填寫 `reviewer`；接著將此更新提交並推送至同一個貢獻分支：
 
 | 欄位 | 填寫內容 | 範例 |
@@ -202,7 +204,10 @@ Import-Csv data/task2/manifests/M2.csv | Group-Object class_name | Select-Object
 
 ## 參考資料
 
-- Chip Huyen，《Designing Machine Learning Systems》（2022），第 4–6 章：標記、資料來源和依資料子集進行評估。
-- Gebru 等人，[Datasheets for Datasets](https://arxiv.org/abs/1803.09010)：記錄資料集組成和收集流程。
-- Geirhos 等人，[Shortcut Learning in Deep Neural Networks](https://arxiv.org/abs/2004.07780)：說明便利的視覺線索為何可能損害泛化能力。
-- scikit-learn，[分組資料的交叉驗證迭代器](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data)：在評估期間將相關觀測值維持在同一組。
+Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé, H., III, & Crawford, K. (2021). Datasheets for datasets. *Communications of the ACM, 64*(12), 86–92. <https://doi.org/10.1145/3458723>
+
+Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R., Brendel, W., Bethge, M., & Wichmann, F. A. (2020). Shortcut learning in deep neural networks. *Nature Machine Intelligence, 2*(11), 665–673. <https://doi.org/10.1038/s42256-020-00257-z>
+
+Huyen, C. (2022). *Designing machine learning systems: An iterative process for production-ready applications*. O’Reilly Media. <https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/>
+
+scikit-learn developers. (n.d.). *Cross-validation: Evaluating estimator performance*. <https://scikit-learn.org/1.9/modules/cross_validation.html#cross-validation-iterators-for-grouped-data>
