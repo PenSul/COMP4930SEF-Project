@@ -53,10 +53,9 @@ The notebook records the measurements from the reviewed experiment.
 
 AG News has four balanced categories, **120,000 official training examples** and
 **7,600 official test examples**. Each record contains a title, description and
-label. The benchmark was assembled by Zhang, Zhao and LeCun from the larger AG
-news collection. The short inputs and clear labels fit our training budget and
-allow class-level error analysis. [TFDS catalogue](https://www.tensorflow.org/datasets/catalog/ag_news_subset),
-[benchmark paper](https://arxiv.org/abs/1509.01626).
+label (TensorFlow, 2022). Zhang et al. (2015) describe how the four-class
+benchmark was built from the larger AG news collection. The short inputs and
+clear labels fit our training budget and allow class-level error analysis.
 
 | TFDS integer | Topic | Original train | Original test |
 | --- | --- | ---: | ---: |
@@ -99,13 +98,12 @@ class_names = info.features["label"].names
 Iterate with `tfds.as_numpy`, decode the two text fields as UTF-8, and combine
 them as `title + " " + description`. Keep the integer label unchanged. TFDS's
 `as_supervised=True` returns **description only**; its builder already converts
-the original CSV labels 1–4 into 0–3.
-[TFDS builder](https://github.com/tensorflow/datasets/blob/v4.9.10/tensorflow_datasets/datasets/ag_news_subset/ag_news_subset_dataset_builder.py).
+the original CSV labels 1–4 into 0–3 (TensorFlow Datasets Authors, 2026a).
 
 Keep downloaded articles under ignored `data/downloads/`. Cite the dataset and
 benchmark in the report. The dataset description states research/non-commercial
-use; keep the public repository focused on code and report evidence.
-[Dataset description](https://github.com/tensorflow/datasets/blob/v4.9.10/tensorflow_datasets/datasets/ag_news_subset/README.md).
+use (TensorFlow Datasets Authors, 2026c). Keep the public repository focused
+on code and report evidence.
 
 Record the dataset version and archive SHA-256 in the data-audit output. The
 verified `ag_news_csv.tar.gz` is 11,784,327 bytes with SHA-256:
@@ -114,8 +112,8 @@ verified `ag_news_csv.tar.gz` is 11,784,327 bytes with SHA-256:
 4e2fc37d369e6e317a8b62d0d2f11d379f8c3dde60c07c35a46b069a246498ad
 ```
 
-TFDS checks this archive against its
-[checksum record](https://github.com/tensorflow/datasets/blob/v4.9.10/tensorflow_datasets/datasets/ag_news_subset/checksums.tsv).
+TFDS checks this archive against its checksum record
+(TensorFlow Datasets Authors, 2026b).
 
 ## 3. Cleaning and duplicate audit
 
@@ -177,8 +175,8 @@ Use `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)` on the
 retained development rows, with label as `y` and normalised-text hash as `groups`.
 Take **the first fold only**, giving approximately 80% training and 20%
 validation. Save its membership and reuse it for every experiment. This combines
-class balance with keeping duplicate texts in one partition.
-[scikit-learn API](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html).
+class balance with keeping duplicate texts in one partition
+(scikit-learn developers, n.d.).
 
 Give each row an ID from its position in the unshuffled TFDS split, for example
 `train_000000`. These are TFDS iteration positions. Save the ID, text hash,
@@ -206,9 +204,8 @@ Fit a `TextVectorization` vocabulary on **fit-training text only**. Use
 
 Reuse the same learned vocabulary in both configurations. Save its order.
 Integer 0 is padding and 1 represents an unknown token; the vocabulary limit
-includes these reserved entries. Set the embedding's `input_dim` from
-`vectorizer.vocabulary_size()`.
-[TextVectorization API](https://keras.io/api/layers/preprocessing_layers/text/text_vectorization/).
+includes these reserved entries (Keras, n.d.-e). Set the embedding's
+`input_dim` from `vectorizer.vocabulary_size()`.
 
 Use whitespace token counts **before padding** to justify the length choice.
 The preliminary fit partition had these statistics:
@@ -233,11 +230,11 @@ after truncation. Keep the vocabulary fixed when evaluating new text.
 
 ## 6. One TextCNN architecture
 
-Use a single-channel word CNN inspired by Kim's sentence classifier: embeddings,
+Use a single-channel word CNN inspired by the sentence classifier in Kim (2014): embeddings,
 parallel local phrase detectors, max pooling and dropout. Kim explored both
 random and pretrained word embeddings. Our smaller randomly initialised
 embeddings keep the initial experiment self-contained; train them with the
-classifier. [Kim, 2014](https://aclanthology.org/D14-1181/).
+classifier.
 
 ```mermaid
 flowchart LR
@@ -273,12 +270,11 @@ class probabilities; `argmax` of the logits gives the predicted class.
 
 ### Padding needs an explicit pooling rule
 
-`Embedding(mask_zero=True)` generates a mask, while the pinned Conv1D and
-GlobalMaxPooling1D layers do not consume it automatically. Use
-`Embedding(mask_zero=False)` and pass the integer tokens to a small pooling
-helper so that padded positions have an explicit treatment.
-[Embedding API](https://keras.io/api/layers/core_layers/embedding/),
-[GlobalMaxPooling1D API](https://keras.io/api/layers/pooling_layers/global_max_pooling1d/).
+`Embedding(mask_zero=True)` marks individual padding tokens (Keras, n.d.-b).
+`GlobalMaxPooling1D` takes the maximum along the sequence (Keras, n.d.-c).
+Our convolution scores whole phrases. For a three-word window, even one padding
+token makes that score ineligible. We use `Embedding(mask_zero=False)` and pass
+the token IDs to our pooling layer so it can check each window before taking the maximum.
 
 For a right-padded sequence with `n` nonzero tokens and convolution width `k`,
 there are `max(n - k + 1, 0)` valid windows. Keep those leading convolution
@@ -288,31 +284,29 @@ gets a zero feature vector from that branch. This rule requires right padding
 and nonnegative convolution outputs.
 
 Implement that rule in one small registered Keras layer, with `kernel_size` in
-`get_config()`. TensorFlow operations belong inside its `call` method. Keep this
+`get_config()` so Keras can reconstruct it when loading the model
+(Kovelamudi & Chollet, 2023). TensorFlow operations belong inside its `call` method. Keep this
 helper in the assessed notebook, alongside the model builder. The development audit excludes articles that are empty after cleaning.
 
 Verify that adding extra right padding to the same tokens leaves pooled features
 unchanged, that short inputs remain finite, and that saving/reloading preserves
 predictions. A synthetic local probe passed these checks and a finite-gradient
 check with the pinned environment. Repeat them for the teammate's implementation.
-[Keras custom-object saving](https://keras.io/guides/serialization_and_saving/).
 
 ## 7. Training and the bounded experiment
 
 Start with Adam at `1e-3`, batch size 128 and at most 10 epochs. Use
 `EarlyStopping(monitor="val_loss", patience=2, restore_best_weights=True)` and
 save the minimum-validation-loss checkpoint with
-`ModelCheckpoint(".../best.keras", monitor="val_loss", mode="min", save_best_only=True)`.
-Use a separate existing output directory for each run, then reload that
-checkpoint for its reported metrics.
-[EarlyStopping](https://keras.io/api/callbacks/early_stopping/),
-[ModelCheckpoint](https://keras.io/api/callbacks/model_checkpoint/).
+`ModelCheckpoint(".../best.keras", monitor="val_loss", mode="min", save_best_only=True)`
+(Keras, n.d.-a, n.d.-d). Use a separate existing output directory for each run,
+then reload that checkpoint for its reported metrics.
 
 Keep the model in float32 initially. Use `keras.utils.set_random_seed(42)` before
 constructing each fresh model; record the device and software versions. For
 repeat runs, clear Keras state before setting the next seed. Where reproducible
-GPU operation is required, enable TensorFlow deterministic operations and record
-its runtime effect. [TensorFlow determinism](https://www.tensorflow.org/api_docs/python/tf/config/experimental/enable_op_determinism).
+GPU operation is required, enable TensorFlow deterministic operations
+(TensorFlow, 2026) and record its runtime effect.
 
 Construct `tf.data` batches from the prepared text/tokens and labels. Shuffle
 only training examples, with a recorded seed and reshuffling each epoch. Keep
@@ -420,3 +414,33 @@ For subsequent changes, start a branch from the current `main`, make a pull
 request and ask the owner to review changes before merging. Include validation
 evidence for any change to the model or preprocessing. Keep the test set for the
 selected model. See the [development workflow](development-workflow.md).
+
+## References
+
+Keras. (n.d.-a). *EarlyStopping*. Retrieved December 2, 2026, from <https://keras.io/api/callbacks/early_stopping/>
+
+Keras. (n.d.-b). *Embedding layer*. Retrieved December 2, 2026, from <https://keras.io/api/layers/core_layers/embedding/>
+
+Keras. (n.d.-c). *GlobalMaxPooling1D layer*. Retrieved December 2, 2026, from <https://keras.io/api/layers/pooling_layers/global_max_pooling1d/>
+
+Keras. (n.d.-d). *ModelCheckpoint*. Retrieved December 2, 2026, from <https://keras.io/api/callbacks/model_checkpoint/>
+
+Keras. (n.d.-e). *TextVectorization layer*. Retrieved December 2, 2026, from <https://keras.io/api/layers/preprocessing_layers/text/text_vectorization/>
+
+Kim, Y. (2014). Convolutional neural networks for sentence classification. In A. Moschitti, B. Pang, & W. Daelemans (Eds.), *Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)* (pp. 1746–1751). Association for Computational Linguistics. <https://doi.org/10.3115/v1/D14-1181>
+
+Kovelamudi, N., & Chollet, F. (2023, June 30). *Save, serialize, and export models*. Keras. <https://keras.io/guides/serialization_and_saving/>
+
+scikit-learn developers. (n.d.). *StratifiedGroupKFold*. scikit-learn. Retrieved December 2, 2026, from <https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html>
+
+TensorFlow. (2022, December 6). *ag_news_subset*. TensorFlow Datasets. <https://www.tensorflow.org/datasets/catalog/ag_news_subset>
+
+TensorFlow. (2026, October 31). *tf.config.experimental.enable_op_determinism*. <https://www.tensorflow.org/api_docs/python/tf/config/experimental/enable_op_determinism>
+
+TensorFlow Datasets Authors. (2026a, May 8). *ag_news_subset_dataset_builder.py* (Version 4.9.10) [Source code]. GitHub. <https://github.com/tensorflow/datasets/blob/v4.9.10/tensorflow_datasets/datasets/ag_news_subset/ag_news_subset_dataset_builder.py>
+
+TensorFlow Datasets Authors. (2026b, May 8). *checksums.tsv* (Version 4.9.10) [Checksum file]. GitHub. <https://github.com/tensorflow/datasets/blob/v4.9.10/tensorflow_datasets/datasets/ag_news_subset/checksums.tsv>
+
+TensorFlow Datasets Authors. (2026c, May 8). *README.md* (Version 4.9.10) [Dataset description]. GitHub. <https://github.com/tensorflow/datasets/blob/v4.9.10/tensorflow_datasets/datasets/ag_news_subset/README.md>
+
+Zhang, X., Zhao, J., & LeCun, Y. (2015). Character-level convolutional networks for text classification. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, & R. Garnett (Eds.), *Advances in neural information processing systems* (Vol. 28, pp. 649–657). Curran Associates. <https://proceedings.neurips.cc/paper/2015/hash/250cf8b51c773f3f8dc8b4be867a9a02-Abstract.html>

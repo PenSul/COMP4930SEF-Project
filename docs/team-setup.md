@@ -6,7 +6,7 @@ sections below run in **PowerShell**, from the project directory after cloning.
 
 ## 1. Install the tools
 
-Open PowerShell and run:
+Install Git, mise and GitHub CLI in PowerShell (Git, n.d.; GitHub, 2026; mise, n.d.-b).
 
 ```powershell
 winget install --id Git.Git --exact --source winget
@@ -17,7 +17,7 @@ winget install --id "Microsoft.VCRedist.2015+.x64" --exact --source winget
 
 If `winget` is unavailable, install or update Microsoft's **App Installer** through
 the Microsoft Store. Accept the installer prompts. The C++ redistributable supplies
-the runtime required by TensorFlow on Windows.
+the runtime required by TensorFlow on Windows (TensorFlow, 2026).
 
 Close and reopen Windows Terminal or PowerShell to load the updated PATH:
 
@@ -26,11 +26,6 @@ git --version
 mise --version
 gh --version
 ```
-
-Official instructions: [Git](https://git-scm.com/install/windows),
-[mise](https://mise.jdx.dev/installing-mise.html),
-[GitHub CLI](https://github.com/cli/cli/blob/trunk/docs/install_windows.md),
-[TensorFlow](https://www.tensorflow.org/install/pip).
 
 ## 2. Set your Git identity and sign in
 
@@ -245,7 +240,7 @@ git pull --ff-only
 
 ## Legion WSL2 GPU setup
 
-Use the current NVIDIA **Windows** driver. Open administrator PowerShell:
+Install the NVIDIA **Windows** driver for WSL2 (NVIDIA, n.d.), then install Ubuntu from administrator PowerShell (Microsoft, 2025).
 
 ```powershell
 wsl --install -d Ubuntu
@@ -271,19 +266,15 @@ mise exec -- python -c "import tensorflow as tf; print(tf.config.list_physical_d
 ```
 
 Add the mise installer directory to subsequent Ubuntu sessions with the same
-`export PATH` command, or follow [mise shell setup](https://mise.jdx.dev/installing-mise.html#shells).
+`export PATH` command, or follow the shell activation instructions (mise, n.d.-a).
 This Linux clone creates its own virtual environment. Configure Git identity and
 run the two `gh auth` commands from step 2 inside Ubuntu before pushing results.
 
-Proceed with GPU training when TensorFlow lists a GPU. Launch JupyterLab with
+Verify that TensorFlow lists a GPU before training (TensorFlow, 2026). Launch JupyterLab with
 `mise run lab`; open the displayed local URL in your Windows browser if needed.
 Use `requirements-dev.txt` as well if you want linting and tests on the Legion.
 An unresolved GPU setup issue should be investigated in one bounded session,
 then training can move to Colab while the setup issue is handled separately.
-
-References: [TensorFlow installation](https://www.tensorflow.org/install/pip),
-[NVIDIA CUDA on WSL](https://docs.nvidia.com/cuda/wsl-user-guide/index.html),
-[Microsoft WSL installation](https://learn.microsoft.com/en-us/windows/wsl/install).
 
 ## Colab fallback
 
@@ -291,5 +282,22 @@ Clone the public repository into a Colab GPU runtime, install `requirements.txt`
 into that runtime, and record its Python/package versions. Use the project directory
 as the notebook's working directory. Colab supplies its own GPU drivers and CUDA
 environment. Save checkpoints outside its temporary filesystem before ending the
-session. The [Colab FAQ](https://research.google.com/colaboratory/faq.html) documents
-resource limits; free GPU availability varies.
+session. Free GPU availability varies with Colab's resource limits (Google, n.d.).
+
+## References
+
+Git. (n.d.). *Install for Windows*. Retrieved December 2, 2026, from <https://git-scm.com/install/windows>
+
+GitHub. (2026, July 2). *Installing gh on Windows*. GitHub CLI. <https://github.com/cli/cli/blob/6dae3077b89c9858c5778c0b37a116b1091f8782/docs/install_windows.md>
+
+Google. (n.d.). *Frequently asked questions*. Google Colab. Retrieved December 2, 2026, from <https://research.google.com/colaboratory/faq.html>
+
+Microsoft. (2025, August 6). *How to install Linux on Windows with WSL*. Microsoft Learn. <https://learn.microsoft.com/en-us/windows/wsl/install>
+
+mise. (n.d.-a). *Activate mise in your shell*. Retrieved December 2, 2026, from <https://mise.jdx.dev/shell-setup.html>
+
+mise. (n.d.-b). *Installing mise*. Retrieved December 2, 2026, from <https://mise.jdx.dev/installing-mise.html>
+
+NVIDIA. (n.d.). *CUDA on WSL user guide*. Retrieved December 2, 2026, from <https://docs.nvidia.com/cuda/wsl-user-guide/index.html>
+
+TensorFlow. (2026, March 12). *Install TensorFlow with pip*. <https://www.tensorflow.org/install/pip>
