@@ -2,4 +2,3 @@
 ruff==0.17.5
 mypy==2.4.1
 nbconvert==7.17.2
-nbformat==5.11.1
