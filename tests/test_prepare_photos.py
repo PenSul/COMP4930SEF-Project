@@ -11,6 +11,13 @@ from PIL import Image
 
 from scripts.prepare_photos import prepare_photos
 
+APPLE_GAIN_MAP_XMP = (
+    b'<rdf:Description xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" '
+    b'xmlns:apdi="http://ns.apple.com/pixeldatainfo/1.0/">'
+    b"<apdi:AuxiliaryImageType>urn:com:apple:photo:2020:aux:hdrgainmap"
+    b"</apdi:AuxiliaryImageType></rdf:Description>"
+)
+
 
 class PhotoImportTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -74,6 +81,55 @@ class PhotoImportTests(unittest.TestCase):
             self.assertEqual(image.size, (20, 40))
             self.assertFalse(image.getexif())
 
+    def test_apple_hdr_still_uses_oriented_colour_frame_and_original_hash(self) -> None:
+        original = self.photo("mug/object_01/session_01/hdr.jpg")
+        primary = Image.new("RGB", (80, 40), "red")
+        primary.paste("blue", (40, 0, 80, 40))
+        exif = Image.Exif()
+        exif[274] = 6  # Right half becomes the bottom half.
+        exif[315] = "Camera owner"
+        gain_map = Image.new("L", (20, 10), 100)
+        gain_map.encoderinfo = {"xmp": APPLE_GAIN_MAP_XMP}
+        primary.save(
+            original, format="MPO", save_all=True, append_images=[gain_map], exif=exif
+        )
+        original_hash = hashlib.sha256(original.read_bytes()).hexdigest()
+        self.assertEqual(self.import_photos(), 1)
+        (row,) = self.rows()
+        self.assertEqual(row["source_sha256"], original_hash)
+        with Image.open(self.project / row["relative_path"]) as image:
+            self.assertEqual(
+                (image.format, image.mode, image.size), ("JPEG", "RGB", (40, 80))
+            )
+            self.assertGreater(image.getpixel((20, 20))[0], 240)
+            self.assertGreater(image.getpixel((20, 60))[2], 240)
+            self.assertFalse(image.getexif())
+            self.assertNotIn("xmp", image.info)
+
+    def test_multiframe_images_without_an_apple_gain_map_are_rejected(self) -> None:
+        cases = (
+            ("MPO", "jpg", b""),
+            ("MPO", "jpg", b"<note>urn:com:apple:photo:2020:aux:hdrgainmap</note>"),
+            ("PNG", "png", b""),
+        )
+        for fmt, extension, xmp in cases:
+            with self.subTest(fmt=fmt, xmp=xmp):
+                original = self.photo(f"mug/object_01/session_01/sequence.{extension}")
+                second = Image.new("L", (40, 20), 50)
+                second.encoderinfo = {"xmp": xmp}
+                Image.new("RGB", (40, 20), "red").save(
+                    original,
+                    format=fmt,
+                    save_all=True,
+                    append_images=[second],
+                    # A marker on the primary frame must not identify the second.
+                    xmp=APPLE_GAIN_MAP_XMP,
+                )
+                with self.assertRaisesRegex(ValueError, "single still"):
+                    self.import_photos()
+                self.assertFalse((self.data / "images").exists())
+                original.unlink()
+
     def test_small_rgba_photo_is_converted_without_upscaling(self) -> None:
         original = self.photo()
         Image.new("RGBA", (30, 15), (0, 255, 0, 255)).save(original)
@@ -81,6 +137,26 @@ class PhotoImportTests(unittest.TestCase):
         with Image.open(self.project / self.rows()[0]["relative_path"]) as image:
             self.assertEqual(image.size, (30, 15))
             self.assertEqual(image.mode, "RGB")
+
+    def test_metal_can_output_path_and_record_survive_reimport(self) -> None:
+        (self.data / "classes.json").write_text(
+            '["mug", "metal_can"]', encoding="utf-8"
+        )
+        group = "m1_metal_can_01"
+        original = self.photo(f"metal_can/{group}/session_01/IMG_001.png")
+        self.assertEqual(self.import_photos(), 1)
+        (row,) = self.rows()
+        self.assertEqual(row["class_name"], "metal_can")
+        self.assertEqual(row["object_group_id"], group)
+        digest = hashlib.sha256(original.read_bytes()).hexdigest()[:16]
+        self.assertEqual(
+            row["relative_path"],
+            f"data/task2/images/M2/metal_can/{group}_session_01_{digest}.jpg",
+        )
+        self.assertTrue((self.project / row["relative_path"]).is_file())
+
+        self.assertEqual(self.import_photos(), 0)
+        self.assertEqual(self.rows(), [row])
 
     def test_repeat_import_keeps_bytes_and_manual_review_fields(self) -> None:
         self.photo()

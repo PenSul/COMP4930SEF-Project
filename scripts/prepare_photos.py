@@ -8,6 +8,7 @@ import json
 import re
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -127,11 +128,36 @@ def read_manifests(project_dir: Path, classes: list[str]) -> list[Row]:
     return rows
 
 
+def is_apple_hdr_still(content: bytes) -> bool:
+    """Check the auxiliary JPEG through a separate reader to preserve frame 0's EXIF."""
+    with Image.open(io.BytesIO(content)) as frames:
+        if frames.format != "MPO" or frames.n_frames != 2 or frames.mode != "RGB":
+            return False
+        # Pillow can retain XMP from the primary JPEG when seeking between frames.
+        frames.info.pop("xmp", None)
+        frames.seek(1)
+        xmp = frames.info.get("xmp")
+        if frames.mode != "L" or not xmp:
+            return False
+        try:
+            root = ET.fromstring(xmp.rstrip(b"\x00 "))
+        except ET.ParseError:
+            return False
+        tag = "{http://ns.apple.com/pixeldatainfo/1.0/}AuxiliaryImageType"
+        gain_map = "urn:com:apple:photo:2020:aux:hdrgainmap"
+        return any(
+            (node.tag == tag and node.text == gain_map) or node.get(tag) == gain_map
+            for node in root.iter()
+        )
+
+
 def jpeg_copy(content: bytes, source: Path) -> bytes:
     """Apply camera orientation before resizing; retain no source EXIF metadata."""
     try:
         with Image.open(io.BytesIO(content)) as original:
-            if getattr(original, "n_frames", 1) != 1:
+            if getattr(original, "n_frames", 1) != 1 and not is_apple_hdr_still(
+                content
+            ):
                 raise ValueError(f"Use a single still photograph: {source}")
             image = ImageOps.exif_transpose(original).convert("RGB")
             image.thumbnail((1024, 1024), Image.Resampling.LANCZOS)

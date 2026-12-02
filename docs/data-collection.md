@@ -1,9 +1,10 @@
 # Task 2: collecting our container dataset
 
-We will classify one visible drink container into one of five classes. Each of
-us takes and labels our own photographs across **all five classes**. Our target
-is **200 usable images per member, 600 altogether**. The counts below are our
-collection plan; record the actual totals after review.
+We collected **600 photos of 60 container designs**. Each of the five classes
+has 12 designs, with five views per session across two sessions. M1 took 250
+photos, M2 took 180 and M3 took 170. Everyone photographed all five classes.
+The [manifests](../data/task2/manifests) record the photographer for each image.
+The per-member targets below describe our original collection plan.
 
 ## 1. The five agreed classes
 
@@ -13,10 +14,10 @@ These are the labelling rules for this dataset.
 
 | ID | Folder / label | What belongs here | Useful variety |
 | --- | --- | --- | --- |
-| 0 | `mug` | A ceramic or stoneware drinking mug with a handle. | Straight or rounded sides; small or large; different colours, patterns and handle shapes. |
-| 1 | `glass_bottle` | A glass bottle made to hold a drink, with a recognisable bottle neck and mouth. | Glass-bottled soy milk, milk, soda, juice or water; different shapes, colours and sizes. |
+| 0 | `mug` | A reusable, open-top cup for one person to drink from, with or without a handle. | A ceramic mug, a handled bamboo mug, a reusable moulded cup or a handleless drinking glass. |
+| 1 | `glass_bottle` | A glass drink bottle with a distinct neck and mouth, or the verified wide-mouth beverage container below. | Glass bottles for soy milk, milk, soda, juice or water in different shapes, colours and sizes. |
 | 2 | `plastic_bottle` | A plastic bottle made to hold a drink, with a recognisable bottle neck and mouth. | PET bottled water, soft drinks, tea or juice; reusable plastic water or sports bottles. |
-| 3 | `aluminium_can` | An intact aluminium beverage can with its normal body and rim visible. | Regular and slim cans, different sizes and printed designs. |
+| 3 | `metal_can` | An intact aluminium or steel beverage can with its body and rim visible. | Slim aluminium soda cans, short steel coffee cans, different sizes and printed designs. |
 | 4 | `drink_carton` | A paperboard beverage carton, including its usual plastic/foil layers, with flat panels and visible edges. | Milk, soy drink, juice or tea cartons; different sizes, box shapes or gable tops. |
 
 ### Which bottles count?
@@ -30,12 +31,15 @@ original label and design group.
 | --- | --- |
 | A disposable PET water bottle or a reusable plastic sports bottle with a short, wide neck | Use `plastic_bottle`. A short neck is enough if you can see where the body narrows to the mouth. The cap can stay on. |
 | A glass soy milk bottle or a vintage glass soda bottle | Use `glass_bottle` when you can identify its original use for drinks. Age and fill level do not change the class. |
+| `m2_glass_bottle_03`, a short, wide, clear glass container with rounded shoulders and a wide threaded mouth | Use `glass_bottle`. M1 confirmed that this container held a drink, so it qualifies as a wide-mouth exception. |
 | A glass cooking-oil, soy sauce or cooking vinegar bottle, even if someone has refilled it with water | Leave it out. Its original use was for cooking or seasoning. |
-| A decorative or vintage bottle of unknown use, a glass jar, or a straight-sided travel tumbler with a lid as wide as its body | Leave it out. We need an identifiable drink bottle. Metal water flasks also fall outside both bottle classes. |
+| A decorative or vintage bottle of unknown use, a food or storage jar, or a lidded travel flask or tumbler | Leave it out. We need an identifiable drink bottle. Metal water flasks also fall outside both bottle classes. |
 
-For bottle photos, keep the neck, mouth or cap, body and base in frame. For
-the other classes, keep the can rim, carton edges or mug handle visible.
-Set aside drinking glasses, paper or plastic cups, food tins, food boxes and
+A drinking glass is made for sipping from an open rim and belongs in `mug`.
+For bottle photos, keep the mouth or cap, shoulders, body and base in frame.
+For cups, show the rim, body and base, and include the handle when the angle
+allows. Show the rim of a can
+or the edges of a carton. Set aside disposable cups, food tins, food boxes and
 crushed containers. Discuss uncertain items before taking a full batch.
 
 ## 2. What we mean by different designs
@@ -68,7 +72,7 @@ Use this allocation as the starting target:
 | Mug | 40 | 4 different designs | 10 | 120 |
 | Glass drink bottle | 40 | 4 different designs | 10 | 120 |
 | Plastic bottle | 40 | 4 different designs | 10 | 120 |
-| Aluminium can | 40 | 4 different designs | 10 | 120 |
+| Metal beverage can | 40 | 4 different designs | 10 | 120 |
 | Drink carton | 40 | 4 different designs | 10 | 120 |
 | **Total** | **200** | **20 objects** | | **600** |
 
@@ -80,7 +84,6 @@ Record real objects in the shared
 [`object-groups.md`](../data/task2/object-groups.md) register. Add a short visual
 description and the members who can access them. Share a reference photo in the
 group chat when a written description leaves doubt about whether two items match.
-The register starts empty; fill it with the objects we actually find.
 
 For a new design, use an ID such as `m1_mug_01`, `m2_glass_bottle_02` or
 `m3_drink_carton_01`. The prefix identifies who first registered it. Reuse the
@@ -103,8 +106,8 @@ registered objects and include different views and lighting conditions.
 Review the pilot together at full size and as small thumbnails. Check that the
 class remains obvious and the object is sharp. Try both a glass bottle and a
 plastic water bottle on the same surface and in the same light. At thumbnail
-size, check whether glare hides the neck, body or base. Resolve uncertain labels
-and group IDs before the main shoot. Accepted pilot photos count
+size, check whether glare hides the mouth, shoulders, body or base. Resolve
+uncertain labels and group IDs before the main shoot. Accepted pilot photos count
 towards each member's 200 and the object's ten-photo target.
 
 ## 5. Set up the phone and scene
@@ -139,8 +142,8 @@ capture occasion; the second can be later the same day or on another day after
 setting up again. Change the background and lighting between sessions. Within
 one session, keep the session ID while changing the view or surface.
 
-The table is a shooting checklist. Adjust the exact angle to keep the object's
-identifying features visible, especially a mug's handle.
+Use the table as a shooting checklist. Choose angles that show the object's
+identifying features.
 
 | Shot | Session | How to take it |
 | --- | --- | --- |
@@ -191,8 +194,8 @@ C:\Users\Alice\Pictures\COMP4930-photos\
     m2_plastic_bottle_01\
       session_01\
         IMG_1201.jpg
-  aluminium_can\
-    m2_aluminium_can_01\
+  metal_can\
+    m2_metal_can_01\
       session_01\
         IMG_1301.jpg
   drink_carton\
@@ -205,6 +208,12 @@ The nesting is **class / object group / session / photograph**. Use the register
 group IDs, including another member's prefix when sharing a design. Session names
 are local to the photographer: M1 and M2 can both have a `session_01`.
 
+Before importing can photos, name the top-level class folder `metal_can`.
+If a group folder uses the old class name, replace that part of its ID with
+`metal_can`, keeping the original member prefix and design number. For example,
+M1's first can design belongs in `metal_can/m1_metal_can_01/`. Use the same
+group ID in the shared register and in every member's photos of that design.
+
 Keep camera filenames. Folder IDs use lowercase letters, digits and underscores,
 start with a letter, and have at most 40 characters. Group descriptions, capture
 notes and rejected photos belong outside this import folder. Move rejected
@@ -215,8 +224,10 @@ keep a short exclusion log there with filename, reason and reviewer.
 
 First inspect the originals. Retake or set aside images with an uncertain class,
 poor focus, heavy glare, a hidden identifying feature, a cropped object or almost
-the same view as another chosen image. Keep a clear photo even when the background
-or angle is somewhat challenging. Review collection quality before training.
+the same view as another chosen image. If a cup's handle is hidden, an approved
+view can keep the `mug` label when other views of the same cup confirm it. Keep a clear
+photo even when the background or angle is somewhat challenging. Review
+collection quality before training.
 
 Pull the latest main branch and follow the full
 [photo contribution workflow](team-setup.md#7-prepare-and-upload-task-2-photos).
@@ -285,6 +296,24 @@ On your contribution branch:
 
 For a rejected photo with no replacement, retain its exclusion record outside
 the import folder. Coordinate shared-group changes across members.
+
+### Updating an unmerged can batch
+
+Once the rename is on `main`, bring it into your existing photo branch. If that
+branch has can photos prepared under the old class name, update them together.
+
+1. Rename the source class and group folders as described in section 7. In the
+   shared register, set the matching rows' `class_name` to `metal_can` and use
+   the renamed `object_group_id` for each design.
+2. Move each prepared JPEG under `data/task2/images/<member>/metal_can/` and
+   rename its group prefix to match the source group. Keep the session and hash
+   suffix in the filename and preserve the JPEG bytes.
+3. In your manifest, update `class_name`, `object_group_id` and `relative_path`
+   to match the new class, group and full JPEG path. Preserve both checksums,
+   capture annotations and any recorded reviewer.
+4. Rerun preparation with only that batch's selected originals. A rename-only
+   update should add zero photos. Check the count and paths, then commit and
+   push the changes to the same photo branch for review.
 
 ## 9. The later training/validation split
 
