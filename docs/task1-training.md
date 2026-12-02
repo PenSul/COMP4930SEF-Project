@@ -36,6 +36,8 @@ print(product.device, float(product[0, 0].numpy()))
 PY
 ```
 
+On the Legion, adding the pip-installed NVIDIA library directories to the current terminal fixed `Cannot dlopen some GPU libraries`. Use the [verified WSL2 library-path commands](task2-training.md#set-up-this-terminal) and rerun the GPU probe above.
+
 If TensorFlow cannot find the GPU, compare `nvidia-smi` in Windows and Ubuntu to locate the problem. If both show the GPU, check that `mise exec -- python -m pip show tensorflow` points inside this clone's `.venv` and follow the WSL2 verification instructions in the [TensorFlow pip installation guide](https://www.tensorflow.org/install/pip).
 
 ## Run the notebook

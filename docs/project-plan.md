@@ -43,14 +43,13 @@ experimental design determine the workflow.
 
 The agreed classes are `mug`, `glass_bottle`, `plastic_bottle`, `metal_can`, and
 `drink_carton`. Class 3 includes intact aluminium and steel beverage cans.
-Follow the [collection guide](data-collection.md) for their label
-definitions, the pilot and the two-session shooting checklist. Target about 600
-original photographs, approximately 40 per class per member. Coordinate object
-designs in the shared register, cross-review labels, and split by object group.
-Adapt the actual Task 1 winning checkpoint, replacing its classifier and
-comparing frozen-feature and fine-tuned stages with one controlled augmentation
-experiment. Report validation results and at least 25 labelled predictions.
-Analyse errors by class, collector and capture condition where sample counts allow.
+The three members collected 600 photos of 60 designs across two sessions.
+Each class has 12 designs. One design from each photographer per class goes to
+validation, giving 450 training and 150 validation photos. The fixed 25-photo
+gallery covers all 15 validation designs. See the [collection guide](data-collection.md)
+for the labels and the [Legion training guide](task2-training.md) for the commands.
+The notebook adapts the actual Task 1 checkpoint, compares head training with
+fine-tuning, and reports accuracy, macro-F1 and errors by class and capture condition.
 
 ## Task 3 — AG News topic classification (35%)
 
