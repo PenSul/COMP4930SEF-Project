@@ -9,7 +9,7 @@ import pandas as pd
 
 
 class ContainerDataTests(unittest.TestCase):
-    """Exercise the report's data cells on the three published manifests."""
+    """Check the report's split and image pipeline using the team's photos."""
 
     scope: ClassVar[dict[str, Any]]
     photos: ClassVar[pd.DataFrame]
@@ -24,7 +24,29 @@ class ContainerDataTests(unittest.TestCase):
         for cell in cells:
             if cell["id"] in {"task2-photo-split", "task2-photo-input"}:
                 exec(compile("".join(cell["source"]), cell["id"], "exec"), cls.scope)
-        cls.photos, _ = cls.scope["load_container_photos"](root)
+        data = root / "data/task2"
+        if any((data / "manifests").glob("*.csv")):
+            cls.photos, _ = cls.scope["load_container_photos"](root)
+            return
+
+        # A fresh clone has the labelled JPEGs. The original photo logs stay local.
+        classes = json.loads((data / "classes.json").read_text(encoding="utf-8"))
+        rows = []
+        for photo in sorted((data / "images").glob("*/*/*.jpg")):
+            collector, class_name, _ = photo.relative_to(data / "images").parts
+            design, view = photo.stem.rsplit("_session_", 1)
+            session, _ = view.rsplit("_", 1)
+            rows.append(
+                {
+                    "relative_path": photo.relative_to(root).as_posix(),
+                    "class_name": class_name,
+                    "collector_id": collector,
+                    "object_group_id": design,
+                    "session_id": f"session_{session}",
+                    "label": classes.index(class_name),
+                }
+            )
+        cls.photos = pd.DataFrame(rows)
 
     def test_group_split_and_gallery_survive_manifest_reordering(self) -> None:
         split = self.scope["prepare_container_split"]

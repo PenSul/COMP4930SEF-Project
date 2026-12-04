@@ -1,7 +1,8 @@
 AGENTS.md
 agents.md
-docs/Project_Requirement.pdf
-docs/Designing_Machine_Learning_Systems.pdf
+/docs/
+/data/task2/manifests/
+/data/task2/object-groups.md
 
 .venv/
 .cache/
